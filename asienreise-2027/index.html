@@ -641,10 +641,10 @@ const BASE = [
   {id:'samui',c:'TH',n:'Koh Samui',k:3,ll:[9.50,100.00],mode:'faehre',via:'Fähre Koh Phangan → Koh Samui',hl:['Erholen nach der Party','Ang Thong Marine Park: Schnorcheln, Kajak, Aussichtspunkt','Big Buddha, Fisherman\'s Village','Strände Chaweng oder Lamai'],tip:'Abflug am 27. März schon um 07:00: Taxi zum Flughafen am Vorabend organisieren und gegen 05:30 dort sein.'},
   {id:'hanoi',c:'VN',n:'Hanoi',k:4,ll:[21.03,105.85],mode:'flug',path:[[13.69,100.75,'flug']],via:'Flug Koh Samui 07:00 → Bangkok, Weiterflug 14:05 → Hanoi 16:05',hl:['Altstadt','Train Street','Streetfood']},
   {id:'hagiang',c:'VN',n:'Ha Giang Loop',k:4,ll:[23.08,105.18],mode:'bus',via:'Bus Hanoi → Ha Giang',hl:['Rollertour durch die Berge im Norden','Ohne Motorradführerschein mit Easy Rider'],tip:'Selbst fahren nur mit Klasse A und internationalem Führerschein, sonst zahlt die Versicherung nicht.'},
-  {id:'ninhbinh',c:'VN',n:'Ninh Binh',k:2,ll:[20.25,105.97],mode:'bus',via:'Bus',hl:['Tam Coc, Trang An','Bootstouren durch Karstlandschaft']},
-  {id:'hue',c:'VN',n:'Hue',k:2,ll:[16.46,107.59],mode:'zug',via:'Nachtzug Ninh Binh → Hue',hl:['Kaiserstadt']},
-  {id:'hoian',c:'VN',n:'Hoi An',k:4,ll:[15.88,108.33],mode:'auto',via:'Über den Hai-Van-Pass',hl:['Altstadt','Schneider','Strand An Bang']},
-  {id:'saigon',c:'VN',n:'Saigon & Mekong-Delta',k:3,ll:[10.78,106.70],mode:'flug',path:[[16.05,108.20,'auto']],via:'Flug Da Nang → Saigon',hl:['Cu-Chi-Tunnel','Kriegsmuseum','Schwimmende Märkte']},
+  {id:'danang',c:'VN',n:'Da Nang',k:2,ll:[16.06,108.22],mode:'flug',path:[[21.03,105.85,'bus']],via:'Bus zurück nach Hanoi, Flug Hanoi → Da Nang',hl:['My Khe Beach','Marble Mountains','Hai-Van-Pass mit Roller oder Easy Rider','Drachenbrücke am Wochenende abends']},
+  {id:'hoian',c:'VN',n:'Hoi An',k:4,ll:[15.88,108.33],mode:'auto',via:'Taxi oder Grab ab Da Nang, etwa 45 Minuten',hl:['Altstadt','Schneider','Strand An Bang']},
+  {id:'dalat',c:'VN',n:'Da Lat',k:2,ll:[11.94,108.44],mode:'flug',path:[[16.05,108.20,'auto']],via:'Flug Da Nang → Da Lat',hl:['Kühles Bergklima','Canyoning','Wasserfälle und Kaffeeplantagen','Nachtmarkt']},
+  {id:'saigon',c:'VN',n:'Saigon & Mekong-Delta',k:3,ll:[10.78,106.70],mode:'flug',via:'Flug Da Lat → Saigon (oder Bus, etwa 7 bis 8 Stunden)',hl:['Cu-Chi-Tunnel','Kriegsmuseum','Schwimmende Märkte']},
   {id:'tokio',c:'JP',n:'Tokio',k:4,ll:[35.68,139.69],mode:'flug',via:'Direktflug Saigon → Tokio',hl:['Shibuya, Asakusa, Shinjuku','Mit Glück noch späte Kirschblüte']},
   {id:'hakone',c:'JP',n:'Hakone',k:1,ll:[35.23,139.11],mode:'zug',via:'Zug',hl:['Blick auf den Fuji','Onsen']},
   {id:'kyoto',c:'JP',n:'Kyoto',k:4,ll:[35.01,135.77],mode:'zug',via:'Shinkansen',hl:['Fushimi Inari','Arashiyama','Gion','Tagesausflug Nara']},
@@ -712,8 +712,9 @@ function buildBookings() {
   {id:'usm-bkk', d:S('hanoi'), m:'flug', t:'Koh Samui → Bangkok, 07:00', x:'72 € p. P.'},
   {id:'bkk-han', d:S('hanoi'), m:'flug', t:'Bangkok → Hanoi, 14:05 → 16:05', x:'72 € p. P. Separates Ticket: Abflughafen prüfen (Suvarnabhumi oder Don Mueang)'},
   {id:'hagiang', d:S('hagiang'), m:'tour', t:'Ha Giang Loop mit Easy Rider', x:'Vor Ort in Hanoi oder Ha Giang'},
-  {id:'zug-hue', d:S('hue'), m:'zug', t:'Nachtzug Ninh Binh → Hue'},
-  {id:'dad-sgn', d:S('saigon'), m:'flug', t:'Da Nang → Saigon'},
+  {id:'han-dad', d:S('danang'), m:'flug', t:'Hanoi → Da Nang'},
+  {id:'dad-dli', d:S('dalat'), m:'flug', t:'Da Nang → Da Lat'},
+  {id:'dli-sgn', d:S('saigon'), m:'flug', t:'Da Lat → Saigon', x:'Alternativ Bus, etwa 7 bis 8 Stunden'},
   {id:'sgn-tyo', d:S('tokio'), m:'flug', t:'Saigon → Tokio'},
   {id:'jp-tokio', d:S('tokio'), m:'hotel', t:'Unterkunft Tokio, 4 Nächte'},
   {id:'jp-hakone', d:S('hakone'), m:'hotel', t:'Unterkunft Hakone, 1 Nacht'},
@@ -743,7 +744,7 @@ const FINDINGS = [
    d:'Koh Samui → Bangkok und Bangkok → Hanoi sind zwei einzelne Buchungen. Verspätet sich der erste Flug, muss die zweite Airline nicht auf euch warten, und das Gepäck müsst ihr neu aufgeben.',
    fix:'Mit rund 7 Stunden zwischen den Flügen ist genug Puffer. Prüfen, ob beide Flüge in Suvarnabhumi landen und starten. Ist der Hanoi-Flug ab Don Mueang, plant etwa 1 Stunde für den Wechsel ein.'},
   {id:'fluege', sev:'pruefen', t:'Es sind rund 14 regionale Flugsegmente, nicht 6 bis 8',
-   d:'Mit Umstiegen kommen zusammen: Colombo → Bangkok, Chiang Mai → Krabi, Koh Samui → Bangkok → Hanoi, Da Nang → Saigon, Saigon → Tokio, Japan → Manila, Manila → Puerto Princesa, Coron → Cebu → Siargao, Siargao → Cebu → Kuala Lumpur, Singapur → Bali, Labuan Bajo → Bali. Das Budget rechnet mit ca. 9 Flügen.',
+   d:'Mit Umstiegen kommen zusammen: Colombo → Bangkok, Chiang Mai → Krabi, Koh Samui → Bangkok → Hanoi, Hanoi → Da Nang, Da Nang → Da Lat, Da Lat → Saigon, Saigon → Tokio, Japan → Manila, Manila → Puerto Princesa, Coron → Cebu → Siargao, Siargao → Cebu → Kuala Lumpur, Singapur → Bali, Labuan Bajo → Bali. Das Budget rechnet mit ca. 9 Flügen.',
    fix:'Im Buchungen-Tab alle Strecken mit ersten Preisen versehen und den Flugposten im Budget neu schätzen.', todo:{t:'Flugbudget neu schätzen: alle 14 Regionalsegmente mit Preisen hinterlegen', g:'2026-11', due:'2026-11-30'}},
   {id:'pruefung', sev:'pruefen', t:'Januar ist dein Prüfungsmonat',
    d:'Die mündliche IHK-Prüfung liegt im Januar 2027. Im Januar stehen aber noch Japan-Unterkünfte, Koh Phangan, Koh Samui, eSIM und Dokumente an.',
@@ -785,7 +786,7 @@ const SEASON = [
   ['Andamanensee (Krabi, Phi Phi)','TH',['g','g','o','b','b'],[1]],
   ['Golf (Tao, Samui, Phangan)','TH',['g','g','g','g','o'],[1]],
   ['Nordvietnam','VN',['o','o','g','o','b'],[1,2]],
-  ['Zentralvietnam (Hue, Hoi An)','VN',['o','g','g','g','o'],[2]],
+  ['Zentralvietnam (Da Nang, Hoi An)','VN',['o','g','g','g','o'],[2]],
   ['Südvietnam','VN',['g','g','o','b','b'],[2]],
   ['Japan','JP',['b','g','g','o','b'],[2]],
   ['Palawan','PH',['g','g','g','o','b'],[2,3]],
@@ -1296,9 +1297,9 @@ const ACTS = [
   ['samui','wasser','Bootstour Ang Thong Marine Park: Kajak, Schnorcheln, Aussichtspunkt',1],['samui','kultur','Big Buddha und Fisherman\'s Village'],['samui','natur','Na-Muang-Wasserfall'],
   ['hanoi','essen','Streetfood-Tour durch die Altstadt: Pho, Bun Cha, Egg Coffee',1],['hanoi','kultur','Train Street und Hoan-Kiem-See'],['hanoi','kultur','Wasserpuppentheater'],['hanoi','abends','Bia Hoi, frisch gezapftes Bier an der Straßenecke'],
   ['hagiang','action','Ha Giang Loop mit Easy Rider über den Ma-Pi-Leng-Pass',1],
-  ['ninhbinh','natur','Bootstour durch Tam Coc oder Trang An',1],['ninhbinh','natur','Aussichtspunkt Hang Mua'],['ninhbinh','action','Radtour durch die Reisfelder'],
-  ['hue','kultur','Kaiserstadt und Kaisergräber'],['hue','essen','Bun Bo Hue probieren'],
-  ['hoian','kultur','Altstadt mit Laternen am Abend',1],['hoian','kultur','Maßgeschneiderte Kleidung beim Schneider'],['hoian','essen','Kochkurs'],['hoian','action','Hai-Van-Pass mit Roller oder Easy Rider',1],['hoian','wasser','Strand An Bang'],
+  ['danang','wasser','My Khe Beach',1],['danang','action','Hai-Van-Pass mit Roller oder Easy Rider',1],['danang','natur','Marble Mountains mit Höhlen und Pagoden'],['danang','abends','Drachenbrücke, am Wochenende spuckt sie abends Feuer'],
+  ['dalat','action','Canyoning, Abseilen an Wasserfällen',1],['dalat','natur','Wasserfälle und Kaffeeplantagen'],['dalat','abends','Nachtmarkt und Streetfood bei kühlen Temperaturen'],
+  ['hoian','kultur','Altstadt mit Laternen am Abend',1],['hoian','kultur','Maßgeschneiderte Kleidung beim Schneider'],['hoian','essen','Kochkurs'],['hoian','wasser','Strand An Bang'],
   ['saigon','kultur','Cu-Chi-Tunnel',1],['saigon','kultur','Kriegsrestemuseum'],['saigon','natur','Tagestour ins Mekong-Delta'],['saigon','abends','Rooftop-Bars und Nachtleben in Distrikt 1'],
   ['tokio','kultur','Shibuya Crossing und Shinjuku bei Nacht',1],['tokio','kultur','Senso-ji Tempel in Asakusa'],['tokio','kultur','teamLab, digitales Kunstmuseum'],['tokio','essen','Tsukiji-Außenmarkt: Sushi zum Frühstück'],['tokio','abends','Omoide Yokocho und Golden Gai, winzige Bars'],['tokio','kultur','Akihabara: Elektronik und Anime'],
   ['hakone','natur','Hakone-Rundtour: Bergbahn, Seilbahn, Boot über den Ashi-See',1],['hakone','natur','Onsen und mit Glück Blick auf den Fuji',1],
@@ -1337,7 +1338,7 @@ $('#act-cats').addEventListener('click', e => { const b = e.target.closest('butt
 $('#act-list').addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (!g) return; showTab('route'); history.replaceState(null, '', '#route'); const st = STOPS.find(s => s.id === g.dataset.goto); if (st) selectStop(st.i); });
 
 /* ========== Unterkünfte ========== */
-const BK_Q = { negombo:'Negombo', sigiriya:'Sigiriya', kandy:'Kandy', ella:'Ella, Sri Lanka', tissa:'Tissamaharama', mirissa:'Mirissa', bangkok:'Bangkok', chiangmai:'Chiang Mai', pai:'Pai', krabi:'Ao Nang', phiphi:'Koh Phi Phi', khaosok:'Khao Sok', kohtao:'Koh Tao', phangan:'Haad Rin, Koh Phangan', samui:'Koh Samui', hanoi:'Hanoi', hagiang:'Ha Giang', ninhbinh:'Ninh Binh', hue:'Hue, Vietnam', hoian:'Hoi An', saigon:'Ho Chi Minh City', tokio:'Tokyo', hakone:'Hakone', kyoto:'Kyoto', osaka:'Osaka', manila:'Manila', portbarton:'Port Barton', elnido:'El Nido', coron:'Coron', siargao:'General Luna, Siargao', cebu:'Cebu City', kl:'Kuala Lumpur', sg:'Singapore', ubud:'Ubud', penida:'Nusa Penida', uluwatu:'Uluwatu', gili:'Gili Air', lombok:'Senaru, Lombok', flores:'Labuan Bajo', bali:'Kuta, Bali' };
+const BK_Q = { negombo:'Negombo', sigiriya:'Sigiriya', kandy:'Kandy', ella:'Ella, Sri Lanka', tissa:'Tissamaharama', mirissa:'Mirissa', bangkok:'Bangkok', chiangmai:'Chiang Mai', pai:'Pai', krabi:'Ao Nang', phiphi:'Koh Phi Phi', khaosok:'Khao Sok', kohtao:'Koh Tao', phangan:'Haad Rin, Koh Phangan', samui:'Koh Samui', hanoi:'Hanoi', hagiang:'Ha Giang', danang:'Da Nang', dalat:'Da Lat', hoian:'Hoi An', saigon:'Ho Chi Minh City', tokio:'Tokyo', hakone:'Hakone', kyoto:'Kyoto', osaka:'Osaka', manila:'Manila', portbarton:'Port Barton', elnido:'El Nido', coron:'Coron', siargao:'General Luna, Siargao', cebu:'Cebu City', kl:'Kuala Lumpur', sg:'Singapore', ubud:'Ubud', penida:'Nusa Penida', uluwatu:'Uluwatu', gili:'Gili Air', lombok:'Senaru, Lombok', flores:'Labuan Bajo', bali:'Kuta, Bali' };
 const UK_SKIP = ['cmbflug', 'boot'];
 let ukFilter = store.get('ar27.ukF') || 'offen';
 const ukStops = () => STOPS.filter(s => !UK_SKIP.includes(s.id) && !s.gap);
