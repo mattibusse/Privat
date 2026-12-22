@@ -646,9 +646,8 @@ const BASE = [
   {id:'dalat',c:'VN',n:'Da Lat',k:2,ll:[11.94,108.44],mode:'flug',path:[[16.05,108.20,'auto']],via:'Flug Da Nang → Da Lat',hl:['Kühles Bergklima','Canyoning','Wasserfälle und Kaffeeplantagen','Nachtmarkt']},
   {id:'saigon',c:'VN',n:'Saigon & Mekong-Delta',k:3,ll:[10.78,106.70],mode:'flug',via:'Flug Da Lat → Saigon (oder Bus, etwa 7 bis 8 Stunden)',hl:['Cu-Chi-Tunnel','Kriegsmuseum','Schwimmende Märkte']},
   {id:'tokio',c:'JP',n:'Tokio',k:4,ll:[35.68,139.69],mode:'flug',via:'Direktflug Saigon → Tokio',hl:['Shibuya, Asakusa, Shinjuku','Mit Glück noch späte Kirschblüte']},
-  {id:'hakone',c:'JP',n:'Hakone',k:1,ll:[35.23,139.11],mode:'zug',via:'Zug',hl:['Blick auf den Fuji','Onsen']},
-  {id:'kyoto',c:'JP',n:'Kyoto',k:4,ll:[35.01,135.77],mode:'zug',via:'Shinkansen',hl:['Fushimi Inari','Arashiyama','Gion','Tagesausflug Nara']},
-  {id:'osaka',c:'JP',n:'Osaka',k:3,ll:[34.69,135.50],mode:'zug',via:'Zug',hl:['Dotonbori, Streetfood','Tagesausflug Hiroshima und Miyajima'],tip:'Japan-Unterkünfte 2 bis 3 Monate vorher buchen.'},
+  {id:'kyoto',c:'JP',n:'Kyoto',k:4,ll:[35.01,135.77],mode:'zug',via:'Shinkansen ab Tokio, etwa 2 bis 2,5 Stunden',hl:['Fushimi Inari','Arashiyama','Gion','Tagesausflug Nara']},
+  {id:'osaka',c:'JP',n:'Osaka',k:4,ll:[34.69,135.50],mode:'zug',via:'Zug',hl:['Dotonbori, Streetfood','Tagesausflug Hiroshima und Miyajima'],tip:'Japan-Unterkünfte 2 bis 3 Monate vorher buchen.'},
   {id:'manila',c:'PH',n:'Manila',k:1,ll:[14.60,120.98],mode:'flug',via:'Flug Osaka oder Tokio → Manila',hl:['Ankunft und Transit']},
   {id:'portbarton',c:'PH',n:'Port Barton',k:3,ll:[10.41,119.17],mode:'bus',path:[[9.74,118.74,'flug']],via:'Flug Manila → Puerto Princesa, Bus',hl:['Ruhiger Einstieg auf Palawan','Schnorcheln mit Meeresschildkröten','Island Hopping'],tip:'Kaum Geldautomaten: Bargeld in Puerto Princesa holen.'},
   {id:'elnido',c:'PH',n:'El Nido',k:5,ll:[11.19,119.40],mode:'bus',via:'Van',hl:['Island Hopping Touren A bis D','Lagunen, Schnorcheln']},
@@ -717,9 +716,8 @@ function buildBookings() {
   {id:'dli-sgn', d:S('saigon'), m:'flug', t:'Da Lat → Saigon', x:'Alternativ Bus, etwa 7 bis 8 Stunden'},
   {id:'sgn-tyo', d:S('tokio'), m:'flug', t:'Saigon → Tokio'},
   {id:'jp-tokio', d:S('tokio'), m:'hotel', t:'Unterkunft Tokio, 4 Nächte'},
-  {id:'jp-hakone', d:S('hakone'), m:'hotel', t:'Unterkunft Hakone, 1 Nacht'},
   {id:'jp-kyoto', d:S('kyoto'), m:'hotel', t:'Unterkunft Kyoto, 4 Nächte'},
-  {id:'jp-osaka', d:S('osaka'), m:'hotel', t:'Unterkunft Osaka, 3 Nächte'},
+  {id:'jp-osaka', d:S('osaka'), m:'hotel', t:'Unterkunft Osaka, 4 Nächte'},
   {id:'jp-mnl', d:S('manila'), m:'flug', t:'Osaka oder Tokio → Manila', x:'Weiterflug-Nachweis für die Philippinen'},
   {id:'mnl-pps', d:S('portbarton'), m:'flug', t:'Manila → Puerto Princesa'},
   {id:'faehre-coron', d:S('coron'), m:'faehre', t:'Fähre El Nido → Coron'},
@@ -771,7 +769,7 @@ const FINDINGS = [
    d:'Jeder Vollmond ist in Sri Lanka ein Feiertag. Am Poya-Tag wird kein Alkohol verkauft, Tempel sind voll. Ihr seid dann in Ella.',
    fix:'Einplanen statt ärgern: Tempelbesuch oder Strandtag.'},
   {id:'jrpass', sev:'hinweis', stop:'kyoto', t:'Japan Rail Pass rechnet sich wahrscheinlich nicht',
-   d:'Eure Strecke ist Tokio → Hakone → Kyoto → Osaka plus Tagesausflug Hiroshima. Seit der Preiserhöhung 2023 sind Einzeltickets auf so einer Route meist günstiger als der 7-Tage-Pass.',
+   d:'Eure Strecke ist Tokio → Kyoto → Osaka plus Tagesausflug Hiroshima. Seit der Preiserhöhung 2023 sind Einzeltickets auf so einer Route meist günstiger als der 7-Tage-Pass.',
    fix:'Mit einem Japan-Routenrechner (z. B. Navitime oder Jorudan) die Einzelpreise summieren und mit dem Pass vergleichen.', todo:{t:'Japan: Einzeltickets vs. JR Pass durchrechnen', g:'2026-12', due:'2026-12-31'}},
   {id:'siargao', sev:'option', stop:'siargao', t:'Siargao streichen, Palawan verlängern',
    d:'Siargao kostet 2 bis 3 zusätzliche Flugsegmente und einen Reisetag. Ohne Siargao hätte Palawan 18 Nächte, und ihr fliegt von Coron über Manila nach Kuala Lumpur.',
@@ -1302,7 +1300,6 @@ const ACTS = [
   ['hoian','kultur','Altstadt mit Laternen am Abend',1],['hoian','kultur','Maßgeschneiderte Kleidung beim Schneider'],['hoian','essen','Kochkurs'],['hoian','wasser','Strand An Bang'],
   ['saigon','kultur','Cu-Chi-Tunnel',1],['saigon','kultur','Kriegsrestemuseum'],['saigon','natur','Tagestour ins Mekong-Delta'],['saigon','abends','Rooftop-Bars und Nachtleben in Distrikt 1'],
   ['tokio','kultur','Shibuya Crossing und Shinjuku bei Nacht',1],['tokio','kultur','Senso-ji Tempel in Asakusa'],['tokio','kultur','teamLab, digitales Kunstmuseum'],['tokio','essen','Tsukiji-Außenmarkt: Sushi zum Frühstück'],['tokio','abends','Omoide Yokocho und Golden Gai, winzige Bars'],['tokio','kultur','Akihabara: Elektronik und Anime'],
-  ['hakone','natur','Hakone-Rundtour: Bergbahn, Seilbahn, Boot über den Ashi-See',1],['hakone','natur','Onsen und mit Glück Blick auf den Fuji',1],
   ['kyoto','kultur','Fushimi Inari früh morgens, bevor die Massen kommen',1],['kyoto','natur','Bambuswald Arashiyama'],['kyoto','kultur','Goldener Pavillon und Kiyomizu-dera'],['kyoto','kultur','Gion am Abend'],['kyoto','kultur','Tagesausflug Nara: Hirsche und Todai-ji'],
   ['osaka','essen','Streetfood in Dotonbori: Takoyaki, Okonomiyaki',1],['osaka','kultur','Burg Osaka'],['osaka','kultur','Tagesausflug Hiroshima (Friedenspark) und Miyajima',1],
   ['manila','kultur','Intramuros, die Altstadt'],
@@ -1338,7 +1335,7 @@ $('#act-cats').addEventListener('click', e => { const b = e.target.closest('butt
 $('#act-list').addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (!g) return; showTab('route'); history.replaceState(null, '', '#route'); const st = STOPS.find(s => s.id === g.dataset.goto); if (st) selectStop(st.i); });
 
 /* ========== Unterkünfte ========== */
-const BK_Q = { negombo:'Negombo', sigiriya:'Sigiriya', kandy:'Kandy', ella:'Ella, Sri Lanka', tissa:'Tissamaharama', mirissa:'Mirissa', bangkok:'Bangkok', chiangmai:'Chiang Mai', pai:'Pai', krabi:'Ao Nang', phiphi:'Koh Phi Phi', khaosok:'Khao Sok', kohtao:'Koh Tao', phangan:'Haad Rin, Koh Phangan', samui:'Koh Samui', hanoi:'Hanoi', hagiang:'Ha Giang', danang:'Da Nang', dalat:'Da Lat', hoian:'Hoi An', saigon:'Ho Chi Minh City', tokio:'Tokyo', hakone:'Hakone', kyoto:'Kyoto', osaka:'Osaka', manila:'Manila', portbarton:'Port Barton', elnido:'El Nido', coron:'Coron', siargao:'General Luna, Siargao', cebu:'Cebu City', kl:'Kuala Lumpur', sg:'Singapore', ubud:'Ubud', penida:'Nusa Penida', uluwatu:'Uluwatu', gili:'Gili Air', lombok:'Senaru, Lombok', flores:'Labuan Bajo', bali:'Kuta, Bali' };
+const BK_Q = { negombo:'Negombo', sigiriya:'Sigiriya', kandy:'Kandy', ella:'Ella, Sri Lanka', tissa:'Tissamaharama', mirissa:'Mirissa', bangkok:'Bangkok', chiangmai:'Chiang Mai', pai:'Pai', krabi:'Ao Nang', phiphi:'Koh Phi Phi', khaosok:'Khao Sok', kohtao:'Koh Tao', phangan:'Haad Rin, Koh Phangan', samui:'Koh Samui', hanoi:'Hanoi', hagiang:'Ha Giang', danang:'Da Nang', dalat:'Da Lat', hoian:'Hoi An', saigon:'Ho Chi Minh City', tokio:'Tokyo', kyoto:'Kyoto', osaka:'Osaka', manila:'Manila', portbarton:'Port Barton', elnido:'El Nido', coron:'Coron', siargao:'General Luna, Siargao', cebu:'Cebu City', kl:'Kuala Lumpur', sg:'Singapore', ubud:'Ubud', penida:'Nusa Penida', uluwatu:'Uluwatu', gili:'Gili Air', lombok:'Senaru, Lombok', flores:'Labuan Bajo', bali:'Kuta, Bali' };
 const UK_SKIP = ['cmbflug', 'boot'];
 let ukFilter = store.get('ar27.ukF') || 'offen';
 const ukStops = () => STOPS.filter(s => !UK_SKIP.includes(s.id) && !s.gap);
@@ -1363,7 +1360,7 @@ function renderUK() {
   ].map(([b, t]) => `<div><b class="mono">${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
   $('#uk-filter').innerHTML = [['offen','Noch nicht gebucht'],['dringend','Früh buchen'],['alle','Alle Stationen']].map(([k, n]) => `<button data-f="${k}" class="${ukFilter === k ? 'on' : ''}">${n}</button>`).join('');
   if (!state.dbReady) { $('#uk-list').innerHTML = `<div class="panel empty" style="margin-top:14px">${state.db === null ? 'Unterkünfte sind nur in der angemeldeten Ansicht verfügbar.' : 'Lade Unterkünfte …'}</div>`; return; }
-  const URGENT = ['negombo','phangan','samui','tokio','hakone','kyoto','osaka','gili','penida'];
+  const URGENT = ['negombo','phangan','samui','tokio','kyoto','osaka','gili','penida'];
   const vis = stops.filter(s => ukFilter === 'alle' ? true : ukFilter === 'dringend' ? URGENT.includes(s.id) : !booked.includes(s));
   const ro = state.canWrite ? '' : ' disabled';
   const order = ['LK','TH','VN','JP','PH','MY','SG','ID'];
